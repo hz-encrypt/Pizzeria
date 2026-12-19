@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://tjxpsmivg27j"]
+
+[ext_resource type="Script" uid="uid://dymsaod50t43s" path="res://Scripts/hit_effect.gd" id="1_bai1y"]
+[ext_resource type="Texture2D" uid="uid://x0jwu1yghyrk" path="res://Assets/Effects Pack/Hit/spr_effect_hit_strip3.png" id="2_6r0db"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apa7i"]
+atlas = ExtResource("2_6r0db")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxks7"]
+atlas = ExtResource("2_6r0db")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fas55"]
+atlas = ExtResource("2_6r0db")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxo17"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apa7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxks7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fas55")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 15.0
+}]
+
+[node name="HitEffect" type="Node2D" unique_id=751866299]
+script = ExtResource("1_bai1y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=847519728]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_yxo17")
+animation = &"hit"
+autoplay = "hit"

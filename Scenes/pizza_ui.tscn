@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cy58oyc2tbm34"]
+
+[ext_resource type="Texture2D" uid="uid://btb5aa34lwvsi" path="res://Assets/PizzaIcon.png" id="1_1dmd4"]
+
+[node name="PizzaUI" type="Control" unique_id=1493012983]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1240.0
+offset_bottom = -680.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=512932383]
+position = Vector2(44.000004, 55)
+scale = Vector2(5.1875, 5.5108542)
+texture = ExtResource("1_1dmd4")
+
+[node name="CountLabel" type="Label" parent="." unique_id=621102244]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 106.0
+offset_right = 80.0
+offset_bottom = 153.0
+theme_override_font_sizes/font_size = 34
+text = "0/6 "

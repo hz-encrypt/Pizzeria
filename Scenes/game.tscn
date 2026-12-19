@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://yebxtj6avs35"]
+
+[ext_resource type="Script" uid="uid://dk6dpv05xjv22" path="res://Scripts/game.gd" id="1_v158k"]
+[ext_resource type="Texture2D" uid="uid://b4ytdy0ftt1tw" path="res://Assets/ChatGPT Image Sep 6, 2026, 03_34_33 PM.png" id="2_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://dyun2gycit12n" path="res://Assets/Background_space.png" id="3_v158k"]
+[ext_resource type="Texture2D" uid="uid://djrwaru5wkvg1" path="res://Assets/Effects Pack/Sparkle/spr_effect_sparkle_little_strip3.png" id="4_h4fw4"]
+[ext_resource type="PackedScene" uid="uid://c3ckvtfuhlj30" path="res://Scenes/player.tscn" id="4_o5yvi"]
+[ext_resource type="Script" uid="uid://dw431jqag13vc" path="res://Scripts/camera_2d.gd" id="5_rku1e"]
+[ext_resource type="PackedScene" uid="uid://cy58oyc2tbm34" path="res://Scenes/pizza_ui.tscn" id="6_rfjv2"]
+[ext_resource type="PackedScene" uid="uid://6lap7ghv1akx" path="res://Scenes/pause_menu.tscn" id="7_1phco"]
+[ext_resource type="PackedScene" uid="uid://bmcwbxd0ttm0t" path="res://Scenes/order_ui.tscn" id="8_nb51f"]
+[ext_resource type="Script" uid="uid://cibgr2i41y3km" path="res://Scripts/end_game.gd" id="10_ldgsr"]
+[ext_resource type="Texture2D" uid="uid://d0gmuyq6u7vik" path="res://Assets/ending_pizzaria.png" id="11_ewbju"]
+[ext_resource type="Texture2D" uid="uid://depweq7r2qrga" path="res://Assets/Buttons/Play/resume1.png" id="12_ewbju"]
+[ext_resource type="Texture2D" uid="uid://bar5sp330lsca" path="res://Assets/Buttons/Play/resume2.png" id="13_85qyi"]
+[ext_resource type="Texture2D" uid="uid://qictwp70r1wo" path="res://Assets/Buttons/Play/resumehover.png" id="14_iivbl"]
+[ext_resource type="Texture2D" uid="uid://bdvflgj8usfa3" path="res://Assets/Buttons/Quit/QuitOrange1.png" id="15_7nbq1"]
+[ext_resource type="Texture2D" uid="uid://tuny876l8adw" path="res://Assets/Buttons/Quit/QuitOrange2.png" id="16_exi56"]
+[ext_resource type="Texture2D" uid="uid://77t3ourw4twv" path="res://Assets/Buttons/Quit/QuitOrangehover.png" id="17_7t8sx"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_yxo17"]
+a = Vector2(1632, -30)
+b = Vector2(-50, -32)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_bo1yu"]
+a = Vector2(28, 743)
+b = Vector2(1717, 742)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_jp258"]
+a = Vector2(-46, -52)
+b = Vector2(-48, 1016)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_iveee"]
+a = Vector2(-651.8794, -974.4343)
+b = Vector2(-538.3978, 81.48561)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h4fw4"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yxo17"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(850, 500, 1)
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.29999998
+anim_speed_min = 1.0
+anim_speed_max = 5.0
+anim_offset_max = 1.0
+
+[sub_resource type="Environment" id="Environment_yxo17"]
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.32
+glow_hdr_scale = 1.31
+
+[node name="Game" type="Node2D" unique_id=810901936]
+script = ExtResource("1_v158k")
+
+[node name="Arena" type="Node2D" parent="." unique_id=1534748292]
+position = Vector2(6, 50)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Arena" unique_id=139375473]
+modulate = Color(0.67754686, 0.67754686, 0.67754686, 1)
+position = Vector2(419.98825, 406.31946)
+scale = Vector2(3.5072703, 9.531396)
+color = Color(0.7146291, 0.71462905, 0.71462905, 1)
+texture = ExtResource("2_h4fw4")
+polygon = PackedVector2Array(-123.600006, -48.399994, 381.19995, -48.399994, 382.352, 73.408, -124.880066, 73.408)
+uv = PackedVector2Array(0, 0, 1616, 0, 1616, 968, 0, 968)
+
+[node name="Polygon2D" type="Polygon2D" parent="Arena" unique_id=836299970]
+modulate = Color(0.4724155, 0.47241515, 0.4724151, 1)
+position = Vector2(-578.0248, -180.10054)
+scale = Vector2(3.2455769, 3.218709)
+texture = ExtResource("3_v158k")
+polygon = PackedVector2Array(186.7233, 54.400856, 187.03177, 385.27884, 187.03235, 385.27887, 705.26697, 384.74744, 706.8154, 384.74744, 706.4905, 54.713295)
+uv = PackedVector2Array(1.1572418, -0.99347687, -4.0336914, 973.55756, -3.8069153, 974.0946, 1616.0477, 971.1145, 1616.0477, 971.1145, 1617.5359, 0.99451065)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Arena" unique_id=1180876166]
+
+[node name="top" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=832112073]
+position = Vector2(81, 28)
+shape = SubResource("SegmentShape2D_yxo17")
+
+[node name="down" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1239835472]
+position = Vector2(0, 315)
+shape = SubResource("SegmentShape2D_bo1yu")
+
+[node name="left" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=320400566]
+position = Vector2(79, 46)
+shape = SubResource("SegmentShape2D_jp258")
+
+[node name="right" type="CollisionShape2D" parent="Arena/StaticBody2D" unique_id=1519074348]
+position = Vector2(1170, 22)
+rotation = -3.0354733
+shape = SubResource("SegmentShape2D_iveee")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=215761312]
+material = SubResource("CanvasItemMaterial_h4fw4")
+position = Vector2(914, 603)
+amount = 7
+amount_ratio = 0.8383
+texture = ExtResource("4_h4fw4")
+lifetime = 0.3
+explosiveness = 0.09
+randomness = 0.32
+process_material = SubResource("ParticleProcessMaterial_yxo17")
+
+[node name="Player" parent="." unique_id=529469822 instance=ExtResource("4_o5yvi")]
+position = Vector2(673, 376)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1673088342]
+position = Vector2(12, 8)
+zoom = Vector2(1.5, 1.5)
+limit_left = 2
+limit_top = 0
+limit_right = 1770
+limit_bottom = 1154
+position_smoothing_enabled = true
+script = ExtResource("5_rku1e")
+cursor_follow_strength = 0.03
+shake_decay = 10.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=795511038]
+
+[node name="DamageFlash" type="ColorRect" parent="CanvasLayer" unique_id=2142368236]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = -1
+anchor_right = 1.3770001
+anchor_bottom = 1.6120001
+offset_right = 0.4399414
+offset_bottom = 0.35986328
+mouse_filter = 2
+color = Color(0.6348904, 0.11573497, 0.18003964, 1)
+
+[node name="PizzaUI" parent="CanvasLayer" unique_id=1493012983 instance=ExtResource("6_rfjv2")]
+offset_left = 1167.0
+offset_top = 51.0
+offset_right = -23.0
+offset_bottom = -501.0
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1565130037 instance=ExtResource("7_1phco")]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 584.0
+offset_top = 121.0
+offset_right = -656.0
+offset_bottom = -559.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OrderUI" parent="CanvasLayer" unique_id=2044789837 instance=ExtResource("8_nb51f")]
+offset_left = 40.0
+offset_top = 46.0
+offset_right = 40.0
+offset_bottom = 46.0
+
+[node name="Order" type="Label" parent="CanvasLayer/OrderUI" unique_id=1762624415]
+layout_mode = 0
+offset_right = 140.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.06698514, 0.79878026, 0.92070806, 1)
+theme_override_font_sizes/font_size = 20
+text = "Order List "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OrderList" type="VBoxContainer" parent="CanvasLayer/OrderUI" unique_id=677710031]
+layout_mode = 0
+offset_top = 27.0
+offset_right = 140.0
+offset_bottom = 304.0
+
+[node name="Label" type="Label" parent="CanvasLayer/OrderUI/OrderList" unique_id=817790307]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/OrderUI/OrderList" unique_id=533701809]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer/OrderUI/OrderList" unique_id=421256871]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="CanvasLayer/OrderUI/OrderList" unique_id=1641399987]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="CanvasLayer/OrderUI/OrderList" unique_id=727938533]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="CanvasLayer/OrderUI/OrderList" unique_id=2051232978]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="EndGame" type="Control" parent="CanvasLayer" unique_id=1480832872]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_ldgsr")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/EndGame" unique_id=817096729]
+modulate = Color(0.44136515, 0.4413656, 0.4413655, 1)
+position = Vector2(644.43463, 361.75)
+scale = Vector2(0.772051, 0.77205104)
+texture = ExtResource("11_ewbju")
+
+[node name="ResumePlay" type="TextureButton" parent="CanvasLayer/EndGame" unique_id=1934759355]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 540.0
+offset_right = 880.0
+offset_bottom = 575.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("12_ewbju")
+texture_pressed = ExtResource("13_85qyi")
+texture_hover = ExtResource("14_iivbl")
+
+[node name="Quit" type="TextureButton" parent="CanvasLayer/EndGame" unique_id=1140842303]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 541.0
+offset_right = 412.0
+offset_bottom = 576.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("15_7nbq1")
+texture_pressed = ExtResource("16_exi56")
+texture_hover = ExtResource("17_7t8sx")
+
+[node name="Order" type="Label" parent="CanvasLayer/EndGame" unique_id=1575286728]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 180.0
+offset_right = 250.0
+offset_bottom = 225.0
+theme_override_font_sizes/font_size = 32
+text = "Order"
+horizontal_alignment = 1
+
+[node name="Wrong" type="Label" parent="CanvasLayer/EndGame" unique_id=1676681472]
+layout_mode = 0
+offset_left = 1025.0
+offset_top = 180.0
+offset_right = 1127.0
+offset_bottom = 225.0
+theme_override_font_sizes/font_size = 32
+text = "Wrong"
+
+[node name="Title" type="Label" parent="CanvasLayer/EndGame" unique_id=1839597568]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 66.0
+offset_right = 714.0
+offset_bottom = 111.0
+theme_override_font_sizes/font_size = 32
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2070997415]
+environment = SubResource("Environment_yxo17")
+
+[connection signal="pressed" from="CanvasLayer/EndGame/ResumePlay" to="CanvasLayer/EndGame" method="_on_resume_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/EndGame/Quit" to="CanvasLayer/EndGame" method="_on_quit_pressed"]

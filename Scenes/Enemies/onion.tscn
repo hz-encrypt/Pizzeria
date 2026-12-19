@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dhsjaohv7x8jj"]
+
+[ext_resource type="PackedScene" uid="uid://jr7xr1uig0y4" path="res://Scenes/Enemies/enemy_base.tscn" id="1_h33e7"]
+[ext_resource type="Texture2D" uid="uid://cw7e3bl2b0fe1" path="res://Assets/Onion.png" id="2_h0uoc"]
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_wvvru"]
+parameter_name = "tint"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_61rri"]
+parameter_name = "enabled"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_0awpt"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_rbx6g"]
+input_name = "color"
+
+[sub_resource type="VisualShader" id="VisualShader_hghv2"]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(560, 192)
+nodes/vertex/2/node = SubResource("VisualShaderNodeColorParameter_wvvru")
+nodes/vertex/2/position = Vector2(0, 192)
+nodes/vertex/3/node = SubResource("VisualShaderNodeBooleanParameter_61rri")
+nodes/vertex/3/position = Vector2(-16, 416)
+nodes/vertex/4/node = SubResource("VisualShaderNodeIf_0awpt")
+nodes/vertex/4/position = Vector2(336, 352)
+nodes/vertex/5/node = SubResource("VisualShaderNodeInput_rbx6g")
+nodes/vertex/5/position = Vector2(-16, 624)
+nodes/vertex/connections = PackedInt32Array(4, 0, 0, 2, 2, 0, 4, 3, 3, 0, 4, 0, 5, 0, 4, 4, 5, 0, 4, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h0uoc"]
+resource_local_to_scene = true
+shader = SubResource("VisualShader_hghv2")
+shader_parameter/enabled = true
+shader_parameter/tint = Color(1, 1, 1, 1)
+
+[sub_resource type="Curve" id="Curve_4huq5"]
+_data = [Vector2(0, 0.99358976), 0.0, 0.0, 0, 0, Vector2(1, 0.31410253), 1.6274198, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_udkww"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.9903168, 0.44846553, 0.9234618, 1)
+
+[node name="Onion" unique_id=1297421277 instance=ExtResource("1_h33e7")]
+speed = 50.0
+health = 2
+score_value = 20
+ingredient_name = "Onion"
+
+[node name="Sprite2D" parent="." index="0" unique_id=1353270568]
+material = SubResource("ShaderMaterial_h0uoc")
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_h0uoc")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." index="2" unique_id=1859574275]
+emitting = false
+amount = 50
+lifetime = 0.49
+one_shot = true
+explosiveness = 1.0
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_4huq5")
+color_ramp = SubResource("Gradient_udkww")

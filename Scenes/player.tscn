@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://c3ckvtfuhlj30"]
+
+[ext_resource type="Script" uid="uid://cnj46u646wgwl" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://br43o71lov44k" path="res://Assets/Pizza.png" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://bspa5k74ihcbr" path="res://Assets/FakeMuzzle.png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://oy0wursf6ka0" path="res://Assets/Effects Pack/Beam/spr_effect_beam_strip5.png" id="3_vgqql"]
+[ext_resource type="AudioStream" uid="uid://5dxomfcbvkml" path="res://Assets/Sounds/futuristic-sci-fi-laser-gun-shot-sound-with-wobble-by-chakong-audio.wav" id="5_fkybt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iacmt"]
+size = Vector2(24, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yxo17"]
+radius = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
+atlas = ExtResource("3_vgqql")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
+atlas = ExtResource("3_vgqql")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
+atlas = ExtResource("3_vgqql")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
+atlas = ExtResource("3_vgqql")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
+atlas = ExtResource("3_vgqql")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("3_6t5aa")
+region = Rect2(0, 0, 495, 396)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("3_6t5aa")
+region = Rect2(495, 0, 495, 396)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("3_6t5aa")
+region = Rect2(990, 0, 495, 396)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
+atlas = ExtResource("3_6t5aa")
+region = Rect2(1485, 0, 495, 396)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxo17"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8erm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ek2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx1dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gymyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu2lt")
+}],
+"loop": 1,
+"name": &"beam",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3smsa")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 24.0
+}]
+
+[sub_resource type="Environment" id="Environment_yxo17"]
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.52
+glow_strength = 1.2
+glow_bloom = 1.0
+glow_blend_mode = 2
+glow_hdr_threshold = 1.48
+fog_mode = 1
+fog_density = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxo17"]
+size = Vector2(24, 16)
+
+[node name="Player" type="CharacterBody2D" unique_id=529469822]
+script = ExtResource("1_cvnsp")
+SPEED = 170
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1552126663]
+position = Vector2(3, 1)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1326852175]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_iacmt")
+
+[node name="IngredientCollector" type="Area2D" parent="." unique_id=589097458]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IngredientCollector" unique_id=1160138513]
+shape = SubResource("CircleShape2D_yxo17")
+
+[node name="MuzzleFlash" type="AnimatedSprite2D" parent="." unique_id=734445716]
+visible = false
+modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+position = Vector2(24, 1)
+scale = Vector2(0.07, 0.07)
+sprite_frames = SubResource("SpriteFrames_yxo17")
+animation = &"shoot"
+
+[node name="MuzzleTimer" type="Timer" parent="." unique_id=2135756011]
+wait_time = 0.1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2080923266]
+environment = SubResource("Environment_yxo17")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2064947388]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1390160894]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_yxo17")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=277532578]
+stream = ExtResource("5_fkybt")
+
+[connection signal="timeout" from="MuzzleTimer" to="." method="_on_muzzle_timer_timeout"]

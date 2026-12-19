@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dyakhhgxncyrl"]
+
+[ext_resource type="Texture2D" uid="uid://dewoa8n85838c" path="res://Assets/Effects Pack/Shimmer/spr_effect_shimmer_2_strip5.png" id="1_fjdfe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3cwc"]
+atlas = ExtResource("1_fjdfe")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7k0b"]
+atlas = ExtResource("1_fjdfe")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wpyy"]
+atlas = ExtResource("1_fjdfe")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6466r"]
+atlas = ExtResource("1_fjdfe")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sgtv"]
+atlas = ExtResource("1_fjdfe")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxo17"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3cwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7k0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wpyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6466r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sgtv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Sparkle" type="Node2D" unique_id=308252017]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1657858080]
+sprite_frames = SubResource("SpriteFrames_yxo17")
+frame_progress = 0.6850854

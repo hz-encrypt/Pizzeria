@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://jr7xr1uig0y4"]
+
+[ext_resource type="Script" uid="uid://bsx2cbign4plj" path="res://Scripts/enemy.gd" id="1_rnxs8"]
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_wvvru"]
+parameter_name = "tint"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_61rri"]
+parameter_name = "enabled"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_0awpt"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_rbx6g"]
+input_name = "color"
+
+[sub_resource type="VisualShader" id="VisualShader_hghv2"]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(560, 192)
+nodes/vertex/2/node = SubResource("VisualShaderNodeColorParameter_wvvru")
+nodes/vertex/2/position = Vector2(0, 192)
+nodes/vertex/3/node = SubResource("VisualShaderNodeBooleanParameter_61rri")
+nodes/vertex/3/position = Vector2(-16, 416)
+nodes/vertex/4/node = SubResource("VisualShaderNodeIf_0awpt")
+nodes/vertex/4/position = Vector2(336, 352)
+nodes/vertex/5/node = SubResource("VisualShaderNodeInput_rbx6g")
+nodes/vertex/5/position = Vector2(-16, 624)
+nodes/vertex/connections = PackedInt32Array(4, 0, 0, 2, 2, 0, 4, 3, 3, 0, 4, 0, 5, 0, 4, 4, 5, 0, 4, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_acyno"]
+resource_local_to_scene = true
+shader = SubResource("VisualShader_hghv2")
+shader_parameter/enabled = true
+shader_parameter/tint = Color(1, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1rerr"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yxo17"]
+radius = 20.22375
+
+[node name="EnemyBase" type="CharacterBody2D" unique_id=1297421277]
+script = ExtResource("1_rnxs8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1353270568]
+material = SubResource("ShaderMaterial_acyno")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1431754102]
+shape = SubResource("CircleShape2D_1rerr")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=955883597]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=277862889]
+shape = SubResource("CircleShape2D_yxo17")
+debug_color = Color(0.973525, 0, 0.4367446, 0.41960785)

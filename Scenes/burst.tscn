@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bqlaqlt5jicsw"]
+
+[ext_resource type="Texture2D" uid="uid://dgrlcgvnln38s" path="res://Assets/Effects Pack/Burst/spr_effect_burst_strip10.png" id="1_f6085"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmjv8"]
+atlas = ExtResource("1_f6085")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo842"]
+atlas = ExtResource("1_f6085")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pjtf"]
+atlas = ExtResource("1_f6085")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u3fs"]
+atlas = ExtResource("1_f6085")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4vbt"]
+atlas = ExtResource("1_f6085")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7wyd"]
+atlas = ExtResource("1_f6085")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwbf7"]
+atlas = ExtResource("1_f6085")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hokn6"]
+atlas = ExtResource("1_f6085")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_totj0"]
+atlas = ExtResource("1_f6085")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw2pa"]
+atlas = ExtResource("1_f6085")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxo17"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmjv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo842")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pjtf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1u3fs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4vbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7wyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwbf7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hokn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_totj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw2pa")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Burst" type="Node2D" unique_id=164433367]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=493626162]
+sprite_frames = SubResource("SpriteFrames_yxo17")
+frame = 1
+frame_progress = 0.4521324

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://6lap7ghv1akx"]
+
+[ext_resource type="Script" uid="uid://cjj7pce2572ad" path="res://Scripts/pause_menu.gd" id="1_k0w1u"]
+[ext_resource type="Texture2D" uid="uid://depweq7r2qrga" path="res://Assets/Buttons/Play/resume1.png" id="2_myy0f"]
+[ext_resource type="Texture2D" uid="uid://bar5sp330lsca" path="res://Assets/Buttons/Play/resume2.png" id="3_sjs17"]
+[ext_resource type="Texture2D" uid="uid://qictwp70r1wo" path="res://Assets/Buttons/Play/resumehover.png" id="4_ix48p"]
+[ext_resource type="Texture2D" uid="uid://c1m3h76pqms21" path="res://Assets/Buttons/settings1.png" id="5_stj27"]
+[ext_resource type="Texture2D" uid="uid://bdvflgj8usfa3" path="res://Assets/Buttons/Quit/QuitOrange1.png" id="5_u8tnp"]
+[ext_resource type="Texture2D" uid="uid://blejl7afsffgx" path="res://Assets/Buttons/settings2.png" id="6_ix48p"]
+[ext_resource type="Texture2D" uid="uid://tuny876l8adw" path="res://Assets/Buttons/Quit/QuitOrange2.png" id="6_stj27"]
+[ext_resource type="Texture2D" uid="uid://jh1isajm6j3d" path="res://Assets/Buttons/settings hover.png" id="6_u8tnp"]
+[ext_resource type="Texture2D" uid="uid://77t3ourw4twv" path="res://Assets/Buttons/Quit/QuitOrangehover.png" id="9_stj27"]
+
+[node name="PauseMenu" type="Control" unique_id=1565130037]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_k0w1u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1927883253]
+custom_minimum_size = Vector2(50, 180)
+custom_maximum_size = Vector2(50, 180)
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 180.0
+scale = Vector2(3, 3)
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+accessibility_region = true
+alignment = 1
+
+[node name="Resume" type="TextureButton" parent="VBoxContainer" unique_id=1103548343]
+custom_maximum_size = Vector2(280, -1)
+layout_mode = 2
+texture_normal = ExtResource("2_myy0f")
+texture_pressed = ExtResource("3_sjs17")
+texture_hover = ExtResource("4_ix48p")
+
+[node name="Settings" type="TextureButton" parent="VBoxContainer" unique_id=1457228028]
+custom_maximum_size = Vector2(280, -1)
+layout_mode = 2
+texture_normal = ExtResource("5_stj27")
+texture_pressed = ExtResource("6_ix48p")
+texture_hover = ExtResource("6_u8tnp")
+
+[node name="Quit" type="TextureButton" parent="VBoxContainer" unique_id=742445882]
+custom_maximum_size = Vector2(280, -1)
+layout_mode = 2
+texture_normal = ExtResource("5_u8tnp")
+texture_pressed = ExtResource("6_stj27")
+texture_hover = ExtResource("9_stj27")
